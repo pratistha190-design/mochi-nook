@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mochi Nook</title>
+<meta name="description" content="Mochi Nook is a cozy pixel-art study app: a Pomodoro dial, a room to decorate, a PDF library and a journal.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%90%B1%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/tasks.css">
+<script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+</head>
+<body>
+<main>
+<header><h1>Mochi Nook</h1><div class="row"><span class="px pts" id="pts"></span><span class="px pts" id="mins" style="background:var(--sage)"></span><button class="px go" id="chest">🎁 Daily chest</button><button class="px" id="snd">🔊</button><button class="px" id="mot">Calm: off</button></div></header>
+<nav><button class="px on" data-t="focus">Focus</button><button class="px" data-t="lib">Library</button><button class="px" data-t="notes">Notes</button><button class="px" data-t="stats">Stats</button><button class="px" data-t="me">Profile</button></nav>
+
+<section id="focus" class="show">
+<div class="card px"><div class="row" id="rooms"></div><div class="row"><button class="px" id="nb">Night</button><button class="px" id="tb">Tidy</button><button class="px" id="pb">Wall paint</button><button class="px" id="fb">Floor color</button><button class="px" id="ft">Floor style</button><small>Tap items to visit them. Tap a lamp for night mode.</small></div><div id="room"></div></div>
+<div class="card px"><div id="time" class="px">25:00</div><div class="bar"><i id="fill"></i></div>
+<div class="row" id="lens"><button class="px" data-m="1">1 test</button><button class="px on" data-m="25">25</button><button class="px" data-m="30">30</button><button class="px" data-m="35">35</button><button class="px go" id="start">Start focus</button><button class="px" id="pause" hidden>Pause</button></div>
+<small id="msg">Finish a session to earn 1 point per minute, plus 5 for completing it.</small></div>
+<div class="card px"><div class="row"><b>Shop</b><button class="px go" id="dr">Dressing room: wardrobe and skins</button></div><div class="grid" id="shop"></div></div>
+</section>
+
+<section id="lib"><div class="card px"><h2>Library</h2>
+<div class="row" id="folds"></div>
+<div class="row"><input class="px" id="fname" placeholder="New folder name"><button class="px" id="addf">Add folder</button></div>
+<div class="row" style="margin-top:8px"><label class="px" style="padding:6px 12px;cursor:pointer">Add files<input id="up" type="file" multiple hidden></label></div></div>
+<div class="grid" id="files"></div></section>
+
+<section id="notes"><div class="card px"><button class="px go ni" id="newn">New note</button><button class="px ni" id="jr">Today’s journal</button><div id="nl"></div></div>
+<div class="card px" id="ed"><div id="none">Start a note, or open today’s journal.</div>
+<div id="edin" hidden><input class="px" id="nt" placeholder="Title" style="width:100%;font-size:20px">
+<div class="row" style="margin-top:6px"><select class="px" id="nf"><option value="'Pixelify Sans'">Pixel</option><option value="Georgia,serif">Serif</option><option value="'Comic Sans MS',cursive">Handwritten</option><option value="ui-monospace,monospace">Mono</option></select>
+<span id="pp"></span><span id="st"></span></div><div class="row" id="ps"></div>
+<div id="body" class="px" contenteditable="true"></div><button class="px" id="deln" style="margin-top:8px">Delete note</button></div></div></section>
+<section id="me">
+<div class="card px"><h2>You</h2><div class="row" id="avs"></div><div class="row"><label>Name<input class="px" id="pn1" maxlength="40"></label><label>Email (optional)<input class="px" id="pe" type="email" maxlength="60"></label><label>I study<input class="px" id="pf" maxlength="60" placeholder="e.g. Computer Science"></label></div><small id="pj"></small><p><small>Your details stay on this device and in your backups. There is no account or sign-in yet.</small></p></div>
+<div class="card px"><h2>Your cat</h2><div class="row" style="align-items:flex-start"><div id="pc2" style="width:70px;margin:34px 34px 10px"></div><div class="row" style="flex:1;min-width:220px"><label>Name<input class="px" id="cn" maxlength="20"></label><label>Birthday<input class="px" id="cb" type="date"></label><label>Favorite food<input class="px" id="cf" maxlength="40"></label></div></div><div class="row" id="pers"></div><label>About<textarea class="px" id="cbio" rows="2" maxlength="120"></textarea></label><small id="pmood"></small></div>
+<div class="card px"><h2>Level and stats</h2><div id="lv"></div><div class="grid" id="pst"></div></div>
+<div class="card px"><h2>Unlocked</h2><small id="ac"></small><div class="grid" id="ag"></div></div>
+</section>
+<section id="stats"><div class="card px"><h2>Your week</h2><div id="wk"></div><div id="sm"></div></div>
+<div class="card px"><h2>Backup and restore</h2><p>Your data lives in this browser. Download a backup to keep it safe or move it to another device.</p><div class="row"><button class="px go" id="bk">Download backup</button><label class="px" style="padding:6px 12px;cursor:pointer">Restore from backup<input id="rin" type="file" accept=".json,application/json" hidden></label></div><div class="row"><button class="px go" id="rgo" hidden>Replace my data</button><button class="px" id="rno" hidden>Cancel</button></div><p id="bkmsg"></p></div></section>
+</main>
+
+<div id="dress" class="modal"><div class="px dbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Dressing Room</h2><span class="px pts" id="dpts"></span><button class="px" data-x="c">Close</button></div><div class="row"><button class="px on" data-dm="w">Wardrobe</button><button class="px" data-dm="s">Skins</button></div><div class="dcols"><div><div id="stage2" class="px"></div><div class="row" id="angles"></div><div id="lab" style="text-align:center"></div><div class="row"><button class="px" data-x="r">Random</button><button class="px" data-x="z">Reset</button></div><small>Saved outfits (up to 3)</small><div class="row" id="outs"></div></div><div><div class="row" id="wc"></div><small id="wh">Tap to preview, tap again to buy or wear.</small><div class="grid" id="wg"></div></div></div></div></div>
+<div id="tpl" class="modal"><div class="px dbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Start a new page</h2><button class="px" data-x="c">Close</button></div><div class="grid" id="tg"></div></div></div>
+<div id="view"><div class="row"><button class="px" id="vc">Close</button><button class="px" id="vd">Download</button></div></div>
+<div id="cat"><div id="bub" class="px"></div><span id="hat"></span><div id="sp"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/backend.js"></script>
+<script src="js/app.js"></script>
+<script src="js/tasks.js"></script>
+</body>
+</html>

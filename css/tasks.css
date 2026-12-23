@@ -1,0 +1,13 @@
+/* Tasks card (Focus page) */
+#fcol{display:flex;flex-direction:column;gap:12px;min-width:0}
+#tk h2{margin:0 0 6px;font-size:18px;display:flex;justify-content:space-between;align-items:baseline}
+#tk .tadd{display:flex;gap:6px}
+#tk .tadd input{flex:1;min-width:0}
+#tl{max-height:190px;overflow:auto;margin-top:8px}
+.trow{display:flex;align-items:center;gap:8px;padding:5px 6px;margin:5px 0}
+.trow.cur{background:var(--peach)}
+.trow.done .tx{text-decoration:line-through;opacity:.55}
+.trow .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trow .tm{font-family:'VT323',monospace;font-size:18px;opacity:.8}
+.trow button.sm{padding:1px 7px;font-size:15px;margin:0}
+.chk{width:24px;height:24px;padding:0;margin:0;flex:none;display:grid;place-items:center;background:var(--paper)}
